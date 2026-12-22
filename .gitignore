@@ -1,0 +1,14 @@
+node_modules/
+dist-preview/
+dist-prod/
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+private/
+release/
+*.zip
+SHA256SUMS*.txt
+.env
+.env.*
+.impeccable/
+.DS_Store
+Thumbs.db

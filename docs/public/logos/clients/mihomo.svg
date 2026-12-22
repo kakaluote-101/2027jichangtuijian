@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="Mihomo">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#5E132B" stroke="#D7B980" stroke-width="2"/>
+  <path d="M12 12L24 12M12 12L12 24M52 52L40 52M52 52L52 40" stroke="#D7B980" stroke-opacity="0.45" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="32" y="39" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700" letter-spacing="0.5" fill="#FAF9F6">MH</text>
+</svg>

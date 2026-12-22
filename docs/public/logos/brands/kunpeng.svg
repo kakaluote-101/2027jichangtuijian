@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="鲲鹏加速深蓝金翼标识">
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="#0F2347" stroke="#E8C88F" stroke-width="2"/>
+  <path d="M11 45C15 27 28 16 53 14C45 25 41 34 38 47C32 41 23 41 11 45Z" fill="#1D4ED8" stroke="#F8E8C9" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M19 40C26 31 35 23 47 18" stroke="#E8C88F" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

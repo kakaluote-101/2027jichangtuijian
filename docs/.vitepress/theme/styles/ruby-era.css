@@ -1,0 +1,1116 @@
+/* 红宝石未来纪元 · 2027旗舰年度门户 V4.0 */
+:root {
+  --ruby-black-cherry: #21070f;
+  --ruby-deep: #580d26;
+  --ruby-gem: #a51035;
+  --ruby-rose: #c4274c;
+  --champagne-gold: #e8c88f;
+  --champagne-platinum: #f8e8c9;
+  --champagne-ink: #65481a;
+  --pearl-white: #fcfbf9;
+  --smoke-white: #f3f1ef;
+  --graphite-black: #17171b;
+
+  --bg-page: var(--pearl-white);
+  --bg-surface: #ffffff;
+  --bg-muted: var(--smoke-white);
+  --bg-elevated: #ffffff;
+  --text-primary: var(--graphite-black);
+  --text-secondary: #3b3842;
+  --text-muted: #56525e;
+  --border-subtle: #e7e2dc;
+  --border-strong: #d5cdc4;
+  --accent-primary: var(--ruby-deep);
+  --accent-hover: var(--ruby-gem);
+  --accent-soft: rgba(165, 16, 53, 0.08);
+  --gold-line: rgba(232, 200, 143, 0.56);
+  --shadow-card: 0 12px 32px -16px rgba(33, 7, 15, 0.14);
+  --shadow-lg: 0 24px 64px -22px rgba(33, 7, 15, 0.28);
+
+  /* V4.0 字体：年份用高对比现代衬线，中文主标题用现代粗体黑体，正文用清晰无衬线 */
+  --font-display-serif: 'Playfair Display', 'Didot', 'Bodoni MT', Georgia, serif;
+  --font-heading-sans: 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
+  --font-sans: 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --header-height: 76px;
+  --container-max: 1400px;
+  --reading-max: 800px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+}
+
+/* 独立深色模式：黑樱桃 + 石墨黑 + 香槟金 */
+html.dark {
+  --bg-page: #12090d;
+  --bg-surface: #1a1015;
+  --bg-muted: #22151b;
+  --bg-elevated: #281920;
+  --text-primary: #f7f2ec;
+  --text-secondary: #d8cbd0;
+  --text-muted: #aa9aa1;
+  --border-subtle: #35232b;
+  --border-strong: #4d333f;
+  --accent-primary: #e8c88f;
+  --accent-hover: #f8e8c9;
+  --accent-soft: rgba(232, 200, 143, 0.14);
+  --champagne-ink: #f0d7a6;
+  --gold-line: rgba(232, 200, 143, 0.42);
+  --shadow-card: 0 14px 38px -16px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 28px 68px -20px rgba(0, 0, 0, 0.78);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--text-primary);
+  background: var(--bg-page);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  color: var(--text-primary);
+  background: var(--bg-page);
+  min-height: 100vh;
+}
+
+a {
+  color: var(--accent-primary);
+  text-decoration: none;
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--champagne-gold);
+  outline-offset: 2px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading-sans);
+  font-weight: 800;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  scroll-margin-top: 104px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.ruby-app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.ruby-main-area {
+  flex: 1 0 auto;
+  width: 100%;
+}
+
+.ruby-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+@media (max-width: 640px) {
+  .ruby-container {
+    padding: 0 16px;
+  }
+}
+
+/* 01 悬浮玻璃导航（桌面端距顶 14px，圆角 22px；首页首屏暗酒红玻璃，滚动后过渡珍珠白） */
+.ruby-header-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 70;
+  padding: 12px 18px 0;
+  pointer-events: none;
+}
+
+.ruby-header-wrap.is-home-top {
+  position: fixed;
+  left: 0;
+  right: 0;
+}
+
+.ruby-header {
+  pointer-events: auto;
+  max-width: 1440px;
+  margin: 0 auto;
+  height: 62px;
+  border-radius: 22px;
+  background: rgba(252, 251, 249, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 12px 32px -14px rgba(33, 7, 15, 0.16);
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+html.dark .ruby-header {
+  background: rgba(24, 11, 17, 0.9);
+  border-color: rgba(232, 200, 143, 0.26);
+  box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.65);
+}
+
+/* 首页首屏暗色玻璃态 */
+.ruby-header-wrap.is-home-top .ruby-header {
+  background: rgba(45, 9, 22, 0.72);
+  border-color: rgba(232, 200, 143, 0.34);
+  box-shadow: 0 16px 40px -16px rgba(0, 0, 0, 0.55);
+}
+
+.ruby-header-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 18px;
+}
+
+.ruby-brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-primary);
+  font-family: var(--font-heading-sans);
+  font-weight: 800;
+  font-size: 1.06rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ruby-header-wrap.is-home-top .ruby-brand-link,
+html.dark .ruby-header .ruby-brand-link {
+  color: #fcfbf9;
+}
+
+.ruby-nav-desktop {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.ruby-nav-item {
+  position: relative;
+}
+
+.ruby-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 11px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.ruby-nav-link:hover,
+.ruby-nav-link.active {
+  color: var(--accent-primary);
+  background: var(--accent-soft);
+}
+
+.ruby-header-wrap.is-home-top .ruby-nav-link {
+  color: rgba(252, 251, 249, 0.88);
+}
+
+.ruby-header-wrap.is-home-top .ruby-nav-link:hover,
+.ruby-header-wrap.is-home-top .ruby-nav-link.active {
+  color: #f8e8c9;
+  background: rgba(232, 200, 143, 0.16);
+}
+
+html.dark .ruby-header .ruby-nav-link {
+  color: #e8dce1;
+}
+
+html.dark .ruby-header .ruby-nav-link:hover,
+html.dark .ruby-header .ruby-nav-link.active {
+  color: #f8e8c9;
+  background: rgba(232, 200, 143, 0.16);
+}
+
+.ruby-hot-dot {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #e8c88f, #c89d54);
+  color: #21070f;
+  line-height: 1.3;
+}
+
+.ruby-dropdown-bridge {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  padding-top: 10px;
+  min-width: 230px;
+  z-index: 80;
+}
+
+.ruby-dropdown-panel {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ruby-dropdown-link {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 12px;
+  border-radius: 10px;
+  color: var(--text-primary);
+  font-size: 0.87rem;
+  font-weight: 600;
+}
+
+.ruby-dropdown-link:hover {
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+}
+
+.ruby-dropdown-desc {
+  font-size: 0.74rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.ruby-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.ruby-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 38px;
+  min-height: 38px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ruby-header-wrap.is-home-top .ruby-icon-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(232, 200, 143, 0.35);
+  color: #fcfbf9;
+}
+
+.ruby-icon-btn:hover {
+  border-color: var(--champagne-gold);
+}
+
+.ruby-header-wrap.is-home-top .ruby-compare-nav-btn,
+.ruby-compare-nav-btn {
+  background: linear-gradient(135deg, #f8e8c9 0%, #e8c88f 100%);
+  color: #21070f !important;
+  border-color: #f8e8c9 !important;
+}
+
+.ruby-mobile-menu-btn {
+  display: none;
+}
+
+@media (max-width: 1220px) {
+  .ruby-nav-secondary {
+    display: none;
+  }
+}
+
+@media (max-width: 1020px) {
+  .ruby-nav-desktop,
+  .ruby-compare-nav-btn {
+    display: none;
+  }
+  .ruby-mobile-menu-btn {
+    display: inline-flex;
+  }
+  .ruby-header-wrap {
+    padding: 8px 10px 0;
+  }
+  .ruby-header {
+    height: 56px;
+    border-radius: 16px;
+  }
+  .ruby-header-inner {
+    padding: 0 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .ruby-brand-link {
+    font-size: 0.94rem;
+    gap: 6px;
+  }
+  .ruby-brand-link img {
+    width: 28px;
+    height: 28px;
+  }
+  .ruby-icon-btn {
+    min-width: 34px;
+    min-height: 34px;
+    padding: 0 8px;
+  }
+}
+
+/* 按钮体系 */
+.ruby-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.16s ease, box-shadow 0.2s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.ruby-btn-primary {
+  background: linear-gradient(135deg, #a51035 0%, #580d26 100%);
+  color: #fcfbf9;
+  border-color: rgba(232, 200, 143, 0.48);
+  box-shadow: 0 8px 20px -10px rgba(88, 13, 38, 0.55);
+}
+
+.ruby-btn-primary:hover {
+  background: linear-gradient(135deg, #be153f 0%, #6d1230 100%);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.ruby-btn-gold {
+  background: linear-gradient(135deg, #f8e8c9 0%, #e8c88f 48%, #c99d53 100%);
+  color: #21070f;
+  border-color: #f8e8c9;
+  box-shadow: 0 10px 26px -10px rgba(232, 200, 143, 0.6);
+}
+
+.ruby-btn-gold:hover {
+  background: linear-gradient(135deg, #fff3dc 0%, #f0d39d 50%, #d4ab62 100%);
+  color: #21070f;
+  transform: translateY(-1px);
+}
+
+.ruby-btn-outline {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+html.dark .ruby-btn-outline {
+  background: #22151b;
+  color: #f7f2ec;
+  border-color: rgba(232, 200, 143, 0.36);
+}
+
+.ruby-btn-outline:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.ruby-btn-hero-glass {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  color: #fcfbf9;
+  border-color: rgba(232, 200, 143, 0.45);
+}
+
+.ruby-btn-hero-glass:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  border-color: #f8e8c9;
+  transform: translateY(-1px);
+}
+
+.ruby-btn-sm {
+  min-height: 36px;
+  padding: 6px 15px;
+  font-size: 0.83rem;
+}
+
+/* 02 红宝石未来纪元旗舰 Hero（纯透明 2027 雕塑完全融入，无任何矩形素材边界） */
+.ruby-hero {
+  position: relative;
+  overflow: hidden;
+  padding-top: 84px;
+  padding-bottom: 24px;
+  background:
+    radial-gradient(ellipse 56% 64% at 74% 52%, rgba(165, 16, 53, 0.42) 0%, rgba(88, 13, 38, 0.16) 52%, transparent 78%),
+    radial-gradient(ellipse 40% 35% at 18% 22%, rgba(232, 200, 143, 0.14) 0%, transparent 65%),
+    linear-gradient(132deg, #1b050c 0%, #3a0919 44%, #21070f 76%, #130408 100%);
+  color: #fcfbf9;
+}
+
+.ruby-hero-silk {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(112deg, transparent 36%, rgba(232, 200, 143, 0.07) 49%, transparent 62%),
+    radial-gradient(circle at 68% 30%, rgba(248, 232, 201, 0.25) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 84% 66%, rgba(248, 232, 201, 0.22) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 56% 74%, rgba(232, 200, 143, 0.2) 0 1px, transparent 2px),
+    radial-gradient(circle at 90% 28%, rgba(248, 232, 201, 0.2) 0 1px, transparent 2px);
+}
+
+.ruby-hero-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: 28px;
+  padding: 20px 0 12px;
+}
+
+.ruby-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(232, 200, 143, 0.12);
+  border: 1px solid rgba(232, 200, 143, 0.45);
+  color: #f8e8c9;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  margin-bottom: 14px;
+}
+
+.ruby-hero-h1 {
+  margin: 0 0 14px;
+  color: #fcfbf9;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ruby-h1-years {
+  font-family: var(--font-display-serif);
+  font-size: clamp(2.6rem, 5.2vw, 4.7rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: 0.03em;
+  color: #e8c88f;
+}
+
+.ruby-h1-cn {
+  font-family: var(--font-heading-sans);
+  font-size: clamp(2.15rem, 4.2vw, 3.85rem);
+  font-weight: 900;
+  line-height: 1.14;
+  letter-spacing: -0.01em;
+  color: #fcfbf9;
+}
+
+.ruby-hero-sub {
+  font-size: clamp(1rem, 1.45vw, 1.25rem);
+  font-weight: 600;
+  color: #f8e8c9;
+  margin: 0 0 12px;
+}
+
+.ruby-hero-desc {
+  font-size: clamp(0.95rem, 1.1vw, 1.04rem);
+  line-height: 1.75;
+  color: rgba(252, 251, 249, 0.84);
+  max-width: 540px;
+  margin: 0 0 22px;
+}
+
+.ruby-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.ruby-hero-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  color: rgba(248, 232, 201, 0.88);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  margin-bottom: 18px;
+}
+
+.ruby-hero-text-link:hover {
+  color: #ffffff;
+}
+
+.ruby-hero-strip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(232, 200, 143, 0.24);
+  font-size: 0.83rem;
+  color: rgba(252, 251, 249, 0.85);
+}
+
+.ruby-hero-strip strong {
+  color: #f8e8c9;
+}
+
+/* 右侧透明 2027 雕塑舞台 + 接触倒影 + 3 个不遮挡主体的悬浮玻璃标签 */
+.ruby-hero-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 0 10px;
+}
+
+.ruby-sculpture-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 650px;
+  transition: transform 0.22s ease-out;
+  animation: rubyFloat 7s ease-in-out infinite;
+}
+
+@keyframes rubyFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.ruby-sculpture-wrap img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 28px 34px rgba(10, 2, 5, 0.72));
+}
+
+.ruby-sculpture-floor-glow {
+  width: 78%;
+  height: 28px;
+  margin: -10px auto 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(165, 16, 53, 0.45) 0%, rgba(232, 200, 143, 0.18) 42%, transparent 74%);
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+.ruby-glass-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+  width: 100%;
+}
+
+.ruby-glass-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(33, 7, 15, 0.56);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(232, 200, 143, 0.34);
+  font-size: 0.8rem;
+  color: #f8e8c9;
+  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.55);
+}
+
+.ruby-glass-chip span {
+  color: rgba(252, 251, 249, 0.72);
+}
+
+@media (max-width: 960px) {
+  .ruby-hero {
+    padding-top: 76px;
+    padding-bottom: 28px;
+  }
+  .ruby-hero-inner {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 8px 0 4px;
+  }
+  .ruby-sculpture-wrap {
+    max-width: 420px;
+    animation: none;
+  }
+  .ruby-hero-stage {
+    padding: 6px 0 4px;
+  }
+  .ruby-glass-chips {
+    margin-top: 10px;
+    gap: 6px;
+  }
+  .ruby-glass-chip {
+    font-size: 0.74rem;
+    padding: 5px 10px;
+  }
+}
+
+/* 通用分区 */
+.ruby-section {
+  padding: 54px 0;
+}
+
+.ruby-section-tinted {
+  background: var(--bg-muted);
+}
+
+.ruby-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 26px;
+  flex-wrap: wrap;
+}
+
+.ruby-section-title {
+  font-size: clamp(1.5rem, 2.3vw, 2.05rem);
+  margin: 0;
+}
+
+.ruby-section-sub {
+  color: var(--text-secondary);
+  margin: 6px 0 0;
+  max-width: 720px;
+  font-size: 0.94rem;
+}
+
+.ruby-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  box-shadow: var(--shadow-card);
+}
+
+.ruby-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+  border: 1px solid var(--gold-line);
+}
+
+/* 精密杂志数据表 */
+.ruby-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+.ruby-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.89rem;
+  min-width: 720px;
+}
+
+.ruby-table th,
+.ruby-table td {
+  padding: 13px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: middle;
+}
+
+.ruby-table th {
+  background: var(--bg-muted);
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  font-size: 0.82rem;
+}
+
+.ruby-table tbody tr:nth-child(even) {
+  background: rgba(243, 241, 239, 0.42);
+}
+
+html.dark .ruby-table tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.ruby-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* 03 前三名一大两小非对称排版（左 58% 第一名乌龟加速，右 42% 上下排列云镜与边界云） */
+.ruby-top3-asymmetric {
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.ruby-top3-right-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+@media (max-width: 980px) {
+  .ruby-top3-asymmetric {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 三栏编辑杂志文章布局（严格位于 Footer 之前，绝不遮挡页脚） */
+.ruby-article-shell {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 28px 24px 64px;
+  display: grid;
+  grid-template-columns: 244px minmax(0, 1fr) 252px;
+  gap: 36px;
+  align-items: start;
+}
+
+.ruby-sidebar-left,
+.ruby-sidebar-right {
+  position: sticky;
+  top: 94px;
+  max-height: calc(100vh - 118px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding-right: 4px;
+}
+
+.ruby-article-main {
+  min-width: 0;
+  max-width: var(--reading-max);
+  width: 100%;
+  margin: 0 auto;
+}
+
+.ruby-wide-main {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+
+@media (max-width: 1200px) {
+  .ruby-article-shell {
+    grid-template-columns: 210px minmax(0, 1fr);
+  }
+  .ruby-sidebar-right {
+    display: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .ruby-article-shell {
+    grid-template-columns: 1fr;
+    padding: 20px 16px 48px;
+    gap: 20px;
+  }
+  .ruby-sidebar-left,
+  .ruby-sidebar-right {
+    display: none;
+  }
+  .ruby-wide-main {
+    padding: 20px 16px 48px;
+  }
+}
+
+/* 正文 Markdown 排版 */
+.ruby-prose {
+  font-size: 1rem;
+  line-height: 1.85;
+  color: var(--text-primary);
+  overflow-wrap: break-word;
+}
+
+.ruby-prose h1 {
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  margin: 0 0 16px;
+}
+
+.ruby-prose h2 {
+  font-size: 1.42rem;
+  margin: 36px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ruby-prose h3 {
+  font-size: 1.16rem;
+  margin: 26px 0 10px;
+}
+
+.ruby-prose a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgba(165, 16, 53, 0.48);
+}
+
+html.dark .ruby-prose a {
+  text-decoration-color: rgba(232, 200, 143, 0.55);
+}
+
+.ruby-prose p {
+  margin: 0 0 16px;
+}
+
+.ruby-prose ul,
+.ruby-prose ol {
+  margin: 0 0 18px;
+  padding-left: 22px;
+}
+
+.ruby-prose li {
+  margin-bottom: 6px;
+}
+
+.ruby-prose blockquote {
+  margin: 20px 0;
+  padding: 16px 20px;
+  border: 1px solid var(--gold-line);
+  background: var(--bg-muted);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+}
+
+.ruby-prose table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 0.9rem;
+}
+
+.ruby-prose th,
+.ruby-prose td {
+  padding: 10px 12px;
+  border: 1px solid var(--border-subtle);
+  text-align: left;
+}
+
+.ruby-prose th {
+  background: var(--bg-muted);
+  font-weight: 700;
+}
+
+.ruby-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--bg-muted);
+}
+
+.ruby-prose pre {
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: #171216;
+  color: #f7f2ec;
+  overflow-x: auto;
+  margin: 18px 0;
+}
+
+.ruby-prose pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+}
+
+.ruby-mobile-toc {
+  display: none;
+  margin-bottom: 20px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+}
+
+@media (max-width: 1200px) {
+  .ruby-mobile-toc {
+    display: block;
+  }
+}
+
+/* 品牌页脚 */
+.ruby-footer {
+  flex-shrink: 0;
+  position: relative;
+  z-index: 20;
+  background: #18060c;
+  color: #e9dde1;
+  border-top: 2px solid rgba(232, 200, 143, 0.42);
+  padding: 50px 0 30px;
+}
+
+.ruby-footer a {
+  color: #d8c8ce;
+}
+
+.ruby-footer a:hover {
+  color: #f8e8c9;
+}
+
+.ruby-footer-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr;
+  gap: 36px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid rgba(232, 200, 143, 0.18);
+}
+
+.ruby-footer-heading {
+  color: #f8e8c9;
+  font-size: 1rem;
+  margin: 0 0 14px;
+}
+
+.ruby-footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 16px;
+  font-size: 0.88rem;
+}
+
+.ruby-footer-bottom {
+  padding-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.82rem;
+  color: #b7a1a9;
+}
+
+@media (max-width: 820px) {
+  .ruby-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+/* 网格辅助 */
+.ruby-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.ruby-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.ruby-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 1024px) {
+  .ruby-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ruby-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .ruby-grid-4,
+  .ruby-grid-3,
+  .ruby-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}

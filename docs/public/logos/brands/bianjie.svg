@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="边界云蓝紫地平线标识">
+  <defs>
+    <linearGradient id="bjBg" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#312E81"/>
+      <stop offset="100%" stop-color="#581C87"/>
+    </linearGradient>
+  </defs>
+  <rect x="5" y="5" width="54" height="54" rx="27" fill="url(#bjBg)" stroke="#C4B5FD" stroke-width="2"/>
+  <path d="M11 35H53" stroke="#E8C88F" stroke-width="1.8"/>
+  <path d="M18 35C18 25.5 24.3 19 32 19C39.7 19 46 25.5 46 35" fill="#6366F1" fill-opacity="0.7" stroke="#E0E7FF" stroke-width="1.6"/>
+  <path d="M21 43H43M26 49H38" stroke="#DDD6FE" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

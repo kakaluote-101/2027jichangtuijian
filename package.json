@@ -1,0 +1,35 @@
+{
+  "name": "2027jichangtuijian-com",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "2027机场推荐 — 曜红纪元 · 2027年度珍藏刊（VitePress 旗舰静态门户）",
+  "scripts": {
+    "dev": "vitepress dev docs",
+    "check": "tsx scripts/check-data.ts && tsc --noEmit",
+    "build:preview": "tsx scripts/build-env.ts preview",
+    "build:prod": "tsx scripts/build-env.ts prod",
+    "preview:prod": "tsx scripts/serve-static.ts dist-prod 4173",
+    "preview:local": "tsx scripts/serve-static.ts dist-preview 4174",
+    "audit": "tsx scripts/audit-site.ts",
+    "audit:dedup": "tsx scripts/audit-dedup.ts",
+    "test:browser": "tsx scripts/test-browser.ts",
+    "test:lighthouse": "tsx scripts/test-lighthouse.ts",
+    "package": "tsx scripts/package-release.ts"
+  },
+  "dependencies": {
+    "vitepress": "^1.6.3",
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "archiver": "^7.0.1",
+    "@types/archiver": "^6.0.2",
+    "lighthouse": "^12.4.0",
+    "pagefind": "^1.3.0",
+    "playwright-core": "^1.51.1",
+    "sharp": "^0.33.5",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3"
+  }
+}
